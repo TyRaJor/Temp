@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package text.v1;
+
+option go_package = "github.com/example/textsvc/proto/gen/go/text/v1;textv1";
+
+// 文本操作枚举
+enum Operation {
+  OPERATION_UNSPECIFIED = 0;
+  OPERATION_UPPERCASE = 1; // 大写
+  OPERATION_LOWERCASE = 2; // 小写
+  OPERATION_REVERSE   = 3; // 反转
+  OPERATION_TITLECASE = 4; // 首字母大写
+}
+
+message TransformRequest {
+  string text = 1;
+  Operation operation = 2;
+}
+
+message TransformResponse {
+  string text = 1;
+}
+
+service TextService {
+  rpc Transform(TransformRequest) returns (TransformResponse);
+}
+
+
